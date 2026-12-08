@@ -1,0 +1,21 @@
+<h1>Socket Chat</h1>
+<% if(username){ %>
+    <button onclick='fetch("/logout", { method: "POST", }); location.replace("/login")'>Log Out</button>
+    <b><%= username %></b>
+<% } %>
+
+<form id="form">
+    <select name="roomchange" id="roomchange">
+        <option value="general">General</option>
+        <option value="games">Games</option>
+        <option value="help">Help</option>
+    </select>
+    <button type="submit">Change Room</button>
+</form>
+
+<div id="conection">
+    You Are Connected
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/public/chat.js"></script>
