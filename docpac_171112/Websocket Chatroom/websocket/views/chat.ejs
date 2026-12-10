@@ -4,18 +4,33 @@
     <b><%= username %></b>
 <% } %>
 
-<form id="form">
+<form id="roomC">
     <select name="roomchange" id="roomchange">
         <option value="general">General</option>
         <option value="games">Games</option>
         <option value="help">Help</option>
     </select>
-    <button type="submit">Change Room</button>
+    <button type="submit" id="submitN">Change Room</button>
 </form>
 
-<div id="conection">
-    You Are Connected
+<div id="connection">
+    Sample Text
 </div>
 
+<h2>Users:</h2>
+<ul id="users">
+
+</ul>
+
+<h2>Messages:</h2>
+<ul id="messages">
+
+</ul>
+
+<form id="sendM">
+    <input type="text" name="message">
+    <button type="submit">Send Message</button>
+</form>
+
 <script src="/socket.io/socket.io.js"></script>
-<script src="/public/chat.js"></script>
+<script src="chat.js"></script>

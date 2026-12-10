@@ -17,17 +17,20 @@ const bcrypt = require('bcrypt');
 
 //Session Set Up
 const session = require("express-session");
-app.use(
-  session({
-    secret: 'keyboard cat',
-    resave: false,
-    saveUninitialized: true,
-    cookie: { 
-      httpOnly: true,
-      sameSite: true
-   },
-  })
-);
+
+const sessionMiddleware = session({
+  secret: 'keyboard cat',
+  resave: false,
+  saveUninitialized: true,
+  cookie: { 
+    httpOnly: true,
+    sameSite: true
+  },
+})
+
+app.use(sessionMiddleware);
+
+io.engine.use(sessionMiddleware);
 
 function isAuthenticated(req, res, next){
   if (req.session.userId){
@@ -38,7 +41,20 @@ function isAuthenticated(req, res, next){
 }
 
 io.on('connection', (socket) => {
-  console.log('a user connected');
+  if (socket.request.session.userId){
+    socket.userId = socket.request.session.userId;
+    socket.username = socket.request.session.username;
+
+    console.log(socket.userId, socket.username);
+    console.log('a user connected');
+  } else {
+    io.in(socket.id).disconnectSockets();
+  }
+  socket.on("joinRoom", (arg) => {
+    console.log(arg); 
+    socket.join(arg);
+    socket.currentRoom = arg;
+  });
 });
 
 app.use((req, res, next) => {
@@ -133,7 +149,6 @@ app.post('/login', (req, res) => {
 
     if(accessDb.uGetUname(req.body.name.trim())){
 
-      let passGood = false
       bcrypt.compare(req.body.passW.trim(), accessDb.uGetUname(req.body.name.trim()).password_hash, function (err, result) {
         if (err) {
           console.error(err);
@@ -167,6 +182,7 @@ app.post('/login', (req, res) => {
 app.post('/logout', (req, res) => {
   if (req.session.userId){
     req.session.destroy();
+    io.in(req.session.userId).disconnectSockets();
   }
   res.redirect('/');
 });
