@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-image: url(/img/bg.jpg);">
+    <button onclick="socket.emit('joinGame', socket.id);" id="joiner">Join Game</button>
+    <p id="connection">??? People Looking For Game</p>
+    <canvas id="canvas" width="900" height="700"></canvas>
+
+    <form id="gameAction">
+    <div class="slidecontainer">
+    <input type="range" min="1" max="6" value="3" class="slider" id="myRange">
+    Angle: <span id="demo"></span>&#176
+    </div><br>
+
+    <button type="submit" disabled>Throw</button>
+    </form>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/game.js"></script>
+
+</body>
+    
+</html>
